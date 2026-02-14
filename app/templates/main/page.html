@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <h1 class="mb-4 border-bottom pb-2">{{ page.title }}</h1>
+        <div class="page-content">
+            {{ page.content|safe }}
+        </div>
+    </div>
+</div>
+{% endblock %}

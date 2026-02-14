@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Manage Users</h1>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Name</th>
+                        <th>Verified</th>
+                        <th>Approved</th>
+                        <th>Admin</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.first_name }} {{ user.last_name }}</td>
+                        <td>{{ '✅' if user.email_verified else '❌' }}</td>
+                        <td>{{ '✅' if user.is_approved else '❌' }}</td>
+                        <td>{{ '✅' if user.is_admin else '❌' }}</td>
+                        <td>
+                            {% if not user.is_approved %}
+                            <a href="{{ url_for('admin.approve_user', user_id=user.id) }}" class="btn btn-success btn-sm">Approve</a>
+                            {% endif %}
+
+                            {% if not user.is_admin %}
+                            <a href="{{ url_for('admin.promote_user', user_id=user.id) }}" class="btn btn-info btn-sm">Promote</a>
+                            {% endif %}
+
+                            {% if user != current_user %}
+                            <form action="{{ url_for('admin.delete_user', user_id=user.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

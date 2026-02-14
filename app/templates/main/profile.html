@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Your Profile</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.first_name.label(class="form-label") }}
+                            {{ form.first_name(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.last_name.label(class="form-label") }}
+                            {{ form.last_name(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.phone.label(class="form-label") }}
+                        {{ form.phone(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.website.label(class="form-label") }}
+                        {{ form.website(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.linkedin_url.label(class="form-label") }}
+                        {{ form.linkedin_url(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.profile_image_url.label(class="form-label") }}
+                        {{ form.profile_image_url(class="form-control") }}
+                        <div class="form-text">External URL. System will download and host it.</div>
+                    </div>
+                    {% if current_user.profile_image_path %}
+                    <div class="mb-3">
+                        <p>Current Profile Image:</p>
+                        <img src="{{ url_for('static', filename=current_user.profile_image_path) }}" alt="Profile Image" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                    </div>
+                    {% endif %}
+                    <div class="mb-3">
+                        {{ form.bio.label(class="form-label") }}
+                        {{ form.bio(class="form-control", rows="5") }}
+                        <div class="form-text">Max 600 characters.</div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        {{ form.show_on_member_list(class="form-check-input") }}
+                        {{ form.show_on_member_list.label(class="form-check-label") }}
+                    </div>
+                    <div class="d-grid mt-4">
+                        {{ form.submit(class="btn btn-primary btn-lg") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

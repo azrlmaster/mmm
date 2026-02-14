@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <h1>Our Members</h1>
+    <p class="lead">Meet the community of Midwest Modern Marketing.</p>
+</div>
+
+<div class="row">
+    {% for member in members %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+                {% if member.profile_image_path %}
+                    <img src="{{ url_for('static', filename=member.profile_image_path) }}" class="rounded-circle mb-3" alt="{{ member.username }}" style="width: 100px; height: 100px; object-fit: cover;">
+                {% else %}
+                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 100px; height: 100px; font-size: 2rem; color: var(--primary-color);">
+                        {{ member.first_name[0] if member.first_name else member.username[0]|upper }}
+                    </div>
+                {% endif %}
+                <h5 class="card-title">{{ member.first_name }} {{ member.last_name }}</h5>
+                {% if member.bio %}
+                    <p class="card-text small text-muted">{{ member.bio|truncate(150) }}</p>
+                {% endif %}
+                <div class="mt-auto">
+                    {% if member.website %}
+                        <a href="{{ member.website }}" class="btn btn-outline-secondary btn-sm" target="_blank">Website</a>
+                    {% endif %}
+                    {% if member.linkedin_url %}
+                        <a href="{{ member.linkedin_url }}" class="btn btn-outline-primary btn-sm" target="_blank">LinkedIn</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-md-12">
+        <p>No members listed yet.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
